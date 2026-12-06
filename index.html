@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Intercambio Familiar Navideño 🎄🎁✨</title>
+  <style>
+    :root {
+      --rojo: #dc2626;
+      --rojo-oscuro: #7f1d1d;
+      --verde: #16a34a;
+      --verde-oscuro: #064e3b;
+      --blanco: #ffffff;
+      --dorado: #fbbf24;
+      --dorado-fuerte: #f59e0b;
+      --texto-oscuro: #1e1b4b;
+      --panel: rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.4), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.35), transparent 50%),
+        linear-gradient(155deg, var(--rojo-oscuro) 0%, #991b1b 38%, var(--verde-oscuro) 100%);
+      color: var(--texto-oscuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .doodle {
+      position: absolute;
+      font-size: 1.9rem;
+      opacity: 0.72;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+      animation: floatDoodle 5s ease-in-out infinite alternate;
+    }
+
+    .doodle:nth-child(odd) {
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes floatDoodle {
+      0% { transform: translateY(0px) rotate(-8deg) scale(1); }
+      100% { transform: translateY(-14px) rotate(10deg) scale(1.1); }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -18px;
+      z-index: 2;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(52vh) translateX(18px) rotate(360deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(108vh) translateX(-18px) rotate(740deg);
+        opacity: 0.2;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: var(--panel);
+      border: 4px solid var(--dorado);
+      border-radius: 30px;
+      padding: 28px 22px;
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.45),
+        0 0 0 5px rgba(22, 163, 74, 0.35),
+        inset 0 0 24px rgba(251, 191, 36, 0.18);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .festive-strip {
+      font-size: 1.45rem;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      animation: pulseStrip 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseStrip {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--rojo), var(--verde));
+      color: var(--blanco);
+      border: 2px solid var(--dorado);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: var(--rojo);
+      text-shadow: 1px 1px 0 var(--dorado);
+    }
+
+    p.subtitle {
+      font-size: 0.94rem;
+      color: #334155;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    select {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      background-color: var(--blanco);
+      border: 3px solid var(--verde);
+      border-radius: 18px;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 20px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.16);
+      transition: all 0.2s ease;
+    }
+
+    select:focus {
+      border-color: var(--rojo);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rojo) 0%, #ef4444 45%, var(--dorado-fuerte) 100%);
+      color: var(--blanco);
+      border: 2px solid var(--dorado);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.5);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-hide {
+      background: linear-gradient(135deg, var(--verde), #15803d);
+      color: var(--blanco);
+      border: 2px solid var(--dorado);
+      margin-top: 18px;
+      box-shadow: 0 10px 20px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .suspense-box {
+      padding: 28px 10px;
+    }
+
+    .gift-bounce {
+      font-size: 4.8rem;
+      display: inline-block;
+      animation: shakeGift 0.42s infinite alternate;
+    }
+
+    @keyframes shakeGift {
+      0% { transform: rotate(-15deg) scale(1); }
+      100% { transform: rotate(15deg) scale(1.18); }
+    }
+
+    .result-card {
+      background:
+        linear-gradient(150deg, rgba(254, 240, 138, 0.65), rgba(255, 255, 255, 0.95) 45%, rgba(187, 247, 208, 0.65));
+      border: 3px solid var(--rojo);
+      border-radius: 24px;
+      padding: 22px 16px;
+      margin-top: 4px;
+      animation: popCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    @keyframes popCard {
+      0% { opacity: 0; transform: scale(0.82) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .giver-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .receiver-name {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--rojo);
+      text-shadow: 2px 2px 0 var(--dorado);
+      margin: 8px 0 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .warning-tip {
+      background: linear-gradient(90deg, var(--rojo-oscuro), var(--verde-oscuro));
+      color: var(--blanco);
+      border: 2px solid var(--dorado);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+    }
+
+    .warning-tip strong {
+      color: var(--dorado);
+    }
+
+    .completed-box, .status-box {
+      padding: 22px 10px;
+    }
+
+    .completed-box .emoji {
+      font-size: 3.6rem;
+      margin-bottom: 10px;
+    }
+
+    .sync-pill {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      border-radius: 999px;
+      padding: 5px 12px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-layer" aria-hidden="true">
+    <div class="doodle" style="top: 6%; left: 6%;">🎄</div>
+    <div class="doodle" style="top: 8%; right: 8%;">🎅</div>
+    <div class="doodle" style="top: 24%; left: 4%;">⭐</div>
+    <div class="doodle" style="top: 28%; right: 5%;">🎁</div>
+    <div class="doodle" style="bottom: 24%; left: 5%;">🔔</div>
+    <div class="doodle" style="bottom: 20%; right: 6%;">❄️</div>
+    <div class="doodle" style="bottom: 7%; left: 9%;">👨‍👩‍👧‍👦</div>
+    <div class="doodle" style="bottom: 8%; right: 9%;">🥳</div>
+  </div>
+
+  <div class="container">
+    <div class="festive-strip">🎄🎅🎁❄️🔔</div>
+    <div class="badge">✨ Intercambio Familiar ✨</div>
+    <h1>¿Quién te tocó?</h1>
+    <p class="subtitle" id="subtitleText">
+      Elige tu nombre con cuidado. Al ver tu amigo secreto, tu nombre saldrá de la lista para todos.
+    </p>
+
+    <!-- PANTALLA DE CARGA INICIAL -->
+    <div id="loadingView" class="status-box">
+      <div class="gift-bounce">🎄</div>
+      <p style="margin-top: 12px; font-weight: 800; color: var(--verde-oscuro);">
+        Conectando con la lista familiar...
+      </p>
+    </div>
+
+    <!-- PANTALLA 1: SELECCIÓN -->
+    <div id="selectionView" class="hidden">
+      <div class="form-group">
+        <label for="personSelect">🎁 Selecciona tu nombre:</label>
+        <select id="personSelect">
+          <option value="">-- Toca para elegir tu nombre --</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" id="revealBtn" disabled>
+        <span>¿Quién me tocó?</span> <span>🎄🎁</span>
+      </button>
+
+      <div class="sync-pill">🟢 Sincronizado en vivo</div>
+    </div>
+
+    <!-- PANTALLA 2: SUSPENSO -->
+    <div id="suspenseView" class="suspense-box hidden">
+      <div class="gift-bounce">🎁</div>
+      <p style="margin-top: 14px; font-weight: 800; color: var(--rojo); font-size: 1.05rem;">
+        ¡Revolviendo los papelitos navideños! ✨
+      </p>
+    </div>
+
+    <!-- PANTALLA 3: RESULTADO -->
+    <div id="resultView" class="hidden">
+      <div class="result-card">
+        <div class="giver-text" id="giverLabel">¡Hola! Te tocó regalarle a:</div>
+        <div class="receiver-name" id="receiverLabel">---</div>
+        <div class="warning-tip">
+          📸 <strong>¡Tómale captura de pantalla ya!</strong><br />
+          Al tocar ocultar, tu nombre desaparecerá de la lista para todos.
+        </div>
+      </div>
+
+      <button class="btn btn-hide" id="hideBtn">
+        <span>✅ Listo / Ocultar resultado</span>
+      </button>
+    </div>
+
+    <!-- PANTALLA 4: TODOS LISTOS -->
+    <div id="completedView" class="completed-box hidden">
+      <div class="emoji">🎄👨‍👩‍👧‍👦🎁🥳</div>
+      <h2 style="font-size: 1.45rem; font-weight: 900; margin-bottom: 8px; color: var(--rojo);">
+        ¡Ya todos tienen su amigo secreto!
+      </h2>
+      <p style="font-size: 0.94rem; color: #334155; font-weight: 600; line-height: 1.5;">
+        Adultos y niños listos con sus parejas. ¡Que viva la familia y feliz intercambio! ❄️✨
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDCi47PM5HDlnQhZC9WrElaWJP-a0G3dgI",
+      authDomain: "intercambio-2026-4e77c.firebaseapp.com",
+      databaseURL: "https://intercambio-2026-4e77c-default-rtdb.firebaseio.com",
+      projectId: "intercambio-2026-4e77c",
+      storageBucket: "intercambio-2026-4e77c.firebasestorage.app",
+      messagingSenderId: "260260928691",
+      appId: "1:260260928691:web:9952c1918c6ea5a136a4c6",
+      measurementId: "G-JGZB16Y1K0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const sorteoRef = ref(db, "sorteo_familiar_2026");
+
+    const ADULTOS = ["Yureimys", "Yurelis", "Haydee", "Williams", "José", "Yuriannys"];
+    const NINOS = ["Daniel", "Daniela", "Sarahy", "Jesús"];
+
+    function generarDerangement(lista) {
+      let receptores = [...lista];
+      let valido = false;
+
+      while (!valido) {
+        for (let i = receptores.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [receptores[i], receptores[j]] = [receptores[j], receptores[i]];
+        }
+        valido = lista.every((persona, idx) => persona !== receptores[idx]);
+      }
+
+      const mapa = {};
+      lista.forEach((persona, idx) => {
+        mapa[persona] = receptores[idx];
+      });
+      return mapa;
+    }
+
+    function crearEstadoInicial() {
+      return {
+        parejas: {
+          ...generarDerangement(ADULTOS),
+          ...generarDerangement(NINOS)
+        },
+        usados: {}
+      };
+    }
+
+    const personSelect = document.getElementById("personSelect");
+    const revealBtn = document.getElementById("revealBtn");
+    const hideBtn = document.getElementById("hideBtn");
+
+    const loadingView = document.getElementById("loadingView");
+    const selectionView = document.getElementById("selectionView");
+    const suspenseView = document.getElementById("suspenseView");
+    const resultView = document.getElementById("resultView");
+    const completedView = document.getElementById("completedView");
+    const subtitleText = document.getElementById("subtitleText");
+
+    const giverLabel = document.getElementById("giverLabel");
+    const receiverLabel = document.getElementById("receiverLabel");
+
+    let ultimoEstado = null;
+    let mostrandoResultado = false;
+
+    function actualizarListaUI(estado) {
+      if (mostrandoResultado || !suspenseView.classList.contains("hidden")) {
+        return;
+      }
+
+      loadingView.classList.add("hidden");
+
+      const usadosObj = estado?.usados || {};
+      const adultosDisponibles = ADULTOS.filter(n => !usadosObj[n]);
+      const ninosDisponibles = NINOS.filter(n => !usadosObj[n]);
+
+      if (adultosDisponibles.length === 0 && ninosDisponibles.length === 0) {
+        selectionView.classList.add("hidden");
+        subtitleText.classList.add("hidden");
+        completedView.classList.remove("hidden");
+        return;
+      }
+
+      completedView.classList.add("hidden");
+      subtitleText.classList.remove("hidden");
+      selectionView.classList.remove("hidden");
+
+      const seleccionPrevia = personSelect.value;
+      personSelect.innerHTML = '<option value="">-- Toca para elegir tu nombre --</option>';
+
+      if (adultosDisponibles.length > 0) {
+        const grupoA = document.createElement("optgroup");
+        grupoA.label = "🎄 Adultos";
+        adultosDisponibles.forEach(nombre => {
+          const opt = document.createElement("option");
+          opt.value = nombre;
+          opt.textContent = nombre;
+          grupoA.appendChild(opt);
+        });
+        personSelect.appendChild(grupoA);
+      }
+
+      if (ninosDisponibles.length > 0) {
+        const grupoN = document.createElement("optgroup");
+        grupoN.label = "🎁 Niños";
+        ninosDisponibles.forEach(nombre => {
+          const opt = document.createElement("option");
+          opt.value = nombre;
+          opt.textContent = nombre;
+          grupoN.appendChild(opt);
+        });
+        personSelect.appendChild(grupoN);
+      }
+
+      const aunDisponible = [...adultosDisponibles, ...ninosDisponibles].includes(seleccionPrevia);
+      personSelect.value = aunDisponible ? seleccionPrevia : "";
+      revealBtn.disabled = !personSelect.value;
+    }
+
+    onValue(sorteoRef, (snapshot) => {
+      if (!snapshot.exists()) {
+        runTransaction(sorteoRef, (actual) => actual || crearEstadoInicial());
+        return;
+      }
+      ultimoEstado = snapshot.val();
+      actualizarListaUI(ultimoEstado);
+    });
+
+    const PALETA_CONFETI = ["#ef4444", "#dc2626", "#16a34a", "#22c55e", "#ffffff", "#fbbf24", "#f59e0b"];
+    const ICONOS_LLUVIA = ["❄️", "⭐", "🎁", "🎄", "✨"];
+
+    function crearPiezaConfeti(esRafaga = false) {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = Math.random() * 100 + "vw";
+
+      const usarEmoji = esRafaga && Math.random() < 0.25;
+      if (usarEmoji) {
+        piece.textContent = ICONOS_LLUVIA[Math.floor(Math.random() * ICONOS_LLUVIA.length)];
+        piece.style.fontSize = (Math.random() * 10 + 14) + "px";
+        piece.style.boxShadow = "none";
+      } else {
+        const color = PALETA_CONFETI[Math.floor(Math.random() * PALETA_CONFETI.length)];
+        piece.style.backgroundColor = color;
+        piece.style.width = (Math.random() * 8 + 8) + "px";
+        piece.style.height = (Math.random() * 6 + 6) + "px";
+        piece.style.borderRadius = Math.random() > 0.45 ? "999px" : "2px";
+      }
+
+      const duracion = esRafaga ? (Math.random() * 1.6 + 1.5) : (Math.random() * 3.5 + 3.2);
+      piece.style.animationDuration = duracion + "s";
+
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), (duracion + 0.3) * 1000);
+    }
+
+    setInterval(() => {
+      crearPiezaConfeti(false);
+    }, 260);
+
+    function lluviaCelebracion() {
+      for (let i = 0; i < 65; i++) {
+        setTimeout(() => crearPiezaConfeti(true), i * 25);
+      }
+    }
+
+    personSelect.addEventListener("change", () => {
+      revealBtn.disabled = !personSelect.value;
+    });
+
+    revealBtn.addEventListener("click", async () => {
+      const elegido = personSelect.value;
+      if (!elegido) return;
+
+      revealBtn.disabled = true;
+      mostrandoResultado = true;
+      selectionView.classList.add("hidden");
+      suspenseView.classList.remove("hidden");
+
+      let receptorAsignado = null;
+      let yaEstabaTomado = false;
+
+      await runTransaction(sorteoRef, (actual) => {
+        const data = actual || crearEstadoInicial();
+        data.usados = data.usados || {};
+        data.parejas = data.parejas || {};
+
+        if (data.usados[elegido]) {
+          yaEstabaTomado = true;
+          return data;
+        }
+
+        if (!data.parejas[elegido]) {
+          data.parejas = {
+            ...generarDerangement(ADULTOS),
+            ...generarDerangement(NINOS)
+          };
+        }
+
+        receptorAsignado = data.parejas[elegido];
+        data.usados[elegido] = true;
+        return data;
+      });
+
+      setTimeout(() => {
+        suspenseView.classList.add("hidden");
+
+        if (yaEstabaTomado || !receptorAsignado) {
+          mostrandoResultado = false;
+          actualizarListaUI(ultimoEstado);
+          return;
+        }
+
+        giverLabel.innerHTML = `🎄 ¡<strong>${elegido}</strong>, te tocó regalarle a:`;
+        receiverLabel.textContent = receptorAsignado;
+        resultView.classList.remove("hidden");
+        lluviaCelebracion();
+      }, 1300);
+    });
+
+    hideBtn.addEventListener("click", () => {
+      resultView.classList.add("hidden");
+      mostrandoResultado = false;
+      actualizarListaUI(ultimoEstado);
+    });
+  </script>
+</body>
+</html>
